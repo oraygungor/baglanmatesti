@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yakın İlişkilerde Yaşantılar Envanteri (YİYE-R)</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px-12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #005a9c;
+            font-size: 24px;
+        }
+        .instructions {
+            background-color: #e6f7ff;
+            border-left: 5px solid #005a9c;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            font-size: 15px;
+            border-radius: 5px;
+        }
+        .question-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-item:last-of-type {
+            border-bottom: none;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .options-scale {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #555;
+            padding: 0 5px;
+        }
+        .options-scale span {
+            flex-basis: 14%;
+        }
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .options-container label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-size: 14px;
+            flex-basis: 14%;
+            text-align: center;
+            padding: 5px;
+        }
+        .options-container input[type="radio"] {
+            margin-bottom: 5px;
+            transform: scale(1.2);
+        }
+        .calculate-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .calculate-btn:hover {
+            background-color: #0056b3;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            display: none; /* Başlangıçta gizli */
+        }
+        #results h2 {
+            margin-top: 0;
+            color: #005a9c;
+        }
+        .result-score {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .result-interpretation {
+            font-size: 16px;
+        }
+        .result-interpretation strong {
+            color: #d9534f;
+        }
+        .error-message {
+            color: #d9534f;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+            margin-top: 15px;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        .chart-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        #result-dot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: red;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Yakın İlişkilerde Yaşantılar Envanteri - Revize Edilmiş (YİYE-R)</h1>
+        
+        <div class="instructions">
+            <p><strong>Talimatlar:</strong> Lütfen aşağıdaki ifadelerin her birini, genel olarak yakın ilişkilerinizde nasıl hissettiğinizi en iyi tanımladığını düşündüğünüz ölçüde derecelendirin. (Eğer şu anda bir ilişkiniz yoksa, geçmişteki önemli ilişkilerinizi veya genel olarak romantik ilişkilerde nasıl olduğunuzu düşünerek yanıtlayın.)</p>
+            <p>Aşağıdaki 7'li ölçeği kullanın:</p>
+        </div>
+
+        <div class="options-scale">
+            <span>1<br>Kesinlikle<br>Katılmıyorum</span>
+            <span>2<br>Katılmıyorum</span>
+            <span>3<br>Biraz<br>Katılmıyorum</span>
+            <span>4<br>Kararsızım</span>
+            <span>5<br>Biraz<br>Katılıyorum</span>
+            <span>6<br>Katılıyorum</span>
+            <span>7<br>Kesinlikle<br>Katılıyorum</span>
+        </div>
+
+        <form id="ecrr-form">
+            <!-- Sorular buraya eklenecek -->
+        </form>
+
+        <button id="calculate-btn" class="calculate-btn">Sonuçları Hesapla</button>
+        <p id="error-message" class="error-message">Lütfen tüm soruları yanıtlayın.</p>
+
+        <div id="results">
+            <h2>Sonuçlarınız:</h2>
+            <p class="result-score" id="anxiety-score"></p>
+            <p class="result-score" id="avoidance-score"></p>
+            
+            <div class="chart-container">
+                <img src="https://i.ibb.co/6rW8b27/attachment-chart.png" alt="Bağlanma Stilleri Modeli">
+                <div id="result-dot"></div>
+            </div>
+            
+            <hr>
+            <p class="result-interpretation" id="interpretation"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const form = document.getElementById("ecrr-form");
+            const calculateBtn = document.getElementById("calculate-btn");
+            const resultsDiv = document.getElementById("results");
+            const anxietyScoreEl = document.getElementById("anxiety-score");
+            const avoidanceScoreEl = document.getElementById("avoidance-score");
+            const interpretationEl = document.getElementById("interpretation");
+            const errorMessageEl = document.getElementById("error-message");
+            const resultDot = document.getElementById("result-dot");
+
+            const questions = [
+                // Kaygı (Anxiety) Items (1-18)
+                "Partnerimin sevgisini kaybedeceğimden korkarım.",
+                "Partnerimin benimle kalmak istemeyeceğinden sık sık endişelenirim.",
+                "Partnerimin beni gerçekten sevmediğinden sık sık endişelenirim.",
+                "Romantik partnerlerimin beni, benim onları önemsediğim kadar önemsemeyeceğinden endişelenirim.",
+                "Partnerimin bana olan hislerinin, benim ona olan hislerim kadar güçlü olmasını sık sık dilerim.",
+                "İlişkilerim hakkında çok fazla endişelenirim.",
+                "Partnerim gözden kaybolduğunda, başka biriyle ilgilenebileceğinden endişelenirim.",
+                "Romantik partnerlerime duygularımı gösterdiğimde, onların da bana karşı aynı hisleri beslemeyeceğinden korkarım.",
+                "Partnerimin beni terk edeceği konusunda nadiren endişelenirim.", // * (9)
+                "Romantik partnerim kendimden şüphe duymama neden olur.",
+                "Terk edilme konusunda sık sık endişelenmem.", // * (11)
+                "Partner(ler)imin, benim istediğim kadar yakın olmak istemediklerini fark ederim.",
+                "Bazen romantik partnerlerim görünürde bir neden yokken bana karşı hislerini değiştirirler.",
+                "Çok yakın olma arzum bazen insanları korkutup kaçırır.",
+                "Bir romantik partner beni gerçekten tanıdığında, gerçekte kim olduğumu beğenmeyeceğinden korkarım.",
+                "Partnerimden ihtiyaç duyduğum ilgiyi ve desteği alamamak beni çıldırtır.",
+                "Diğer insanlara yetişemeyeceğimden endişelenirim.",
+                "Partnerim beni sadece sinirlendiğimde fark ediyor gibi görünür.",
+                
+                // Kaçınma (Avoidance) Items (19-36)
+                "Derinlerde nasıl hissettiğimi bir partnere göstermemeyi tercih ederim.",
+                "Özel düşüncelerimi ve duygularımı partnerimle paylaşırken kendimi rahat hissederim.", // * (20)
+                "Kendimi romantik partnerlere bağımlı kılmakta zorlanırım.",
+                "Romantik partnerlere yakın olmaktan çok rahatım.", // * (22)
+                "Romantik partnerlere içimi dökmekten rahatsız olurum.",
+                "Romantik partnerlere çok yakın olmamayı tercih ederim.",
+                "Bir romantik partner çok yakın olmak istediğinde rahatsız olurum.",
+                "Partnerime yakınlaşmayı nispeten kolay bulurum.", // * (26)
+                "Partnerime yakınlaşmak benim için zor değil.", // * (27)
+                "Genellikle sorunlarımı ve endişelerimi partnerimle tartışırım.", // * (28)
+                "İhtiyaç anında romantik partnerime yönelmek yardımcı olur.", // * (29)
+                "Partnerime hemen hemen her şeyi anlatırım.", // * (30)
+                "Partnerimle her şeyi konuşurum.", // * (31)
+                "Partnerler bana çok yaklaştığında gerilirim.",
+                "Romantik partnerlere güvenmekte kendimi rahat hissederim.", // * (33)
+                "Romantik partnerlere güvenmeyi kolay bulurum.", // * (34)
+                "Partnerime karşı şefkatli olmak benim için kolaydır.", // * (35)
+                "Partnerim beni ve ihtiyaçlarımı gerçekten anlıyor." // * (36)
+            ];
+
+            // 1-based index
+            const anxietyReverse = [9, 11];
+            const avoidanceReverse = [20, 22, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36];
+
+            // Soruları oluştur
+            let questionHTML = "";
+            for (let i = 0; i < questions.length; i++) {
+                questionHTML += `<div class="question-item">`;
+                questionHTML += `<p class="question-text">${i + 1}. ${questions[i]}</p>`;
+                questionHTML += `<div class="options-container">`;
+                for (let j = 1; j <= 7; j++) {
+                    questionHTML += `<label>
+                                         <input type="radio" name="q${i + 1}" value="${j}" required>
+                                         ${j}
+                                     </label>`;
+                }
+                questionHTML += `</div></div>`;
+            }
+            form.innerHTML = questionHTML;
+
+            // Hesaplama butonu
+            calculateBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                
+                if (!form.checkValidity()) {
+                    errorMessageEl.style.display = "block";
+                    resultsDiv.style.display = "none";
+                    return;
+                }
+                
+                errorMessageEl.style.display = "none";
+
+                let anxietyTotal = 0;
+                let avoidanceTotal = 0;
+
+                // Kaygı puanlarını hesapla (1-18)
+                for (let i = 1; i <= 18; i++) {
+                    let val = parseInt(form.querySelector(`input[name="q${i}"]:checked`).value);
+                    if (anxietyReverse.includes(i)) {
+                        anxietyTotal += (8 - val);
+                    } else {
+                        anxietyTotal += val;
+                    }
+                }
+
+                // Kaçınma puanlarını hesapla (19-36)
+                for (let i = 19; i <= 36; i++) {
+                    let val = parseInt(form.querySelector(`input[name="q${i}"]:checked`).value);
+                    if (avoidanceReverse.includes(i)) {
+                        avoidanceTotal += (8 - val);
+                    } else {
+                        avoidanceTotal += val;
+                    }
+                }
+
+                const anxietyAvg = (anxietyTotal / 18);
+                const avoidanceAvg = (avoidanceTotal / 18);
+
+                // Ortalama norm değerlerini kesme noktası olarak kullanalım (ölçeğin ortası 4)
+                const anxietyCutoff = 4;
+                const avoidanceCutoff = 4;
+
+                let interpretationText = "";
+                
+                if (anxietyAvg < anxietyCutoff && avoidanceAvg < avoidanceCutoff) {
+                    interpretationText = "<strong>Güvenli Bağlanma:</strong> Düşük düzeyde kaygı ve kaçınmaya sahipsiniz. Genellikle kendinizden ve başkalarından memnunsunuz, ilişkilerinizde rahat ve güvendesiniz. Grafikteki konumunuz bu durumu yansıtmaktadır.";
+                } else if (anxietyAvg >= anxietyCutoff && avoidanceAvg < avoidanceCutoff) {
+                    interpretationText = "<strong>Saplantılı (Kaygılı) Bağlanma:</strong> Yüksek düzeyde kaygı ancak düşük düzeyde kaçınmaya sahipsiniz. İlişkilerinizde çok fazla onay arayabilir ve terk edilmekten endişe duyabilirsiniz, ancak yakınlıktan da kaçınmazsınız. Grafikteki konumunuz bu durumu yansıtmaktadır.";
+                } else if (anxietyAvg < anxietyCutoff && avoidanceAvg >= avoidanceCutoff) {
+                    interpretationText = "<strong>Kayıtsız-Kaçınmacı Bağlanma:</strong> Düşük düzeyde kaygı ancak yüksek düzeyde kaçınmaya sahipsiniz. Bağımsızlığınıza çok değer verirsiniz ve duygusal yakınlıktan rahatsız olabilirsiniz, ancak terk edilme endişesi pek yaşamazsınız. Grafikteki konumunuz bu durumu yansıtmaktadır.";
+                } else { // (anxietyAvg >= anxietyCutoff && avoidanceAvg >= avoidanceCutoff)
+                    interpretationText = "<strong>Korkulu-Kaçınmacı Bağlanma:</strong> Hem kaygı hem de kaçınma düzeyiniz yüksek. Yakınlık istersiniz ancak başkalarına güvenmekten ve incinmekten korkarsınız, bu da çelişkili duygulara yol açar. Grafikteki konumunuz bu durumu yansıtmaktadır.";
+                }
+
+                // Sonuçları göster
+                anxietyScoreEl.textContent = `Kaygı Puanı: ${anxietyAvg.toFixed(2)}`;
+                avoidanceScoreEl.textContent = `Kaçınma Puanı: ${avoidanceAvg.toFixed(2)}`;
+                interpretationEl.innerHTML = interpretationText;
+                
+                // Grafikteki noktayı konumlandır
+                // Skor aralığı (1-7) -> Yüzde aralığı (0-100)
+                const anxietyPercent = (anxietyAvg - 1) / 6 * 100;
+                const avoidancePercent = (avoidanceAvg - 1) / 6 * 100;
+
+                // Y ekseninde düşük puanlar üstte olduğu için yüzdeyi ters çeviriyoruz
+                resultDot.style.left = `${anxietyPercent}%`;
+                resultDot.style.top = `${avoidancePercent}%`; 
+
+                resultDot.style.display = "block";
+                resultsDiv.style.display = "block";
+
+                // Sonuçlara kaydır
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>
+</html>
