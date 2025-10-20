@@ -3,310 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yakın İlişkilerde Yaşantılar Envanteri (YİYE-R)</title>
+    <title>Etkileşimli Bağlanma Stili Testi (YİYE-R)</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #f4f6f8;
+            --container-bg: #ffffff;
+            --text-color: #34495e;
+            --light-gray: #bdc3c7;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --slider-track: #ecf0f1;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: var(--background-color);
+            color: var(--text-color);
             margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             padding: 20px;
         }
+
         .container {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 30px;
-            background-color: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px-12px rgba(0,0,0,0.05);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+            background-color: var(--container-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
         }
+
         h1 {
             text-align: center;
-            color: #005a9c;
-            font-size: 24px;
-        }
-        .instructions {
-            background-color: #e6f7ff;
-            border-left: 5px solid #005a9c;
-            padding: 15px 20px;
-            margin-bottom: 25px;
-            font-size: 15px;
-            border-radius: 5px;
-        }
-        .question-item {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-        .question-item:last-of-type {
-            border-bottom: none;
-        }
-        .question-text {
-            font-weight: 600;
-            margin-bottom: 15px;
-            font-size: 16px;
-        }
-        .options-scale {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            text-align: center;
-            margin-bottom: 10px;
-            font-size: 12px;
-            color: #555;
-            padding: 0 5px;
-        }
-        .options-scale span {
-            flex-basis: 14%;
-        }
-        .options-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .options-container label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            font-size: 14px;
-            flex-basis: 14%;
-            text-align: center;
-            padding: 5px;
-        }
-        .options-container input[type="radio"] {
-            margin-bottom: 5px;
-            transform: scale(1.2);
-        }
-        .calculate-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            background-color: #007bff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        .calculate-btn:hover {
-            background-color: #0056b3;
-        }
-        #results {
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            display: none; /* Başlangıçta gizli */
-        }
-        #results h2 {
+            color: var(--secondary-color);
+            font-size: 26px;
             margin-top: 0;
-            color: #005a9c;
+            margin-bottom: 10px;
         }
-        .result-score {
-            font-size: 18px;
-            font-weight: bold;
-            margin: 10px 0;
-        }
-        .result-interpretation {
-            font-size: 16px;
-        }
-        .result-interpretation strong {
-            color: #d9534f;
-        }
-        .error-message {
-            color: #d9534f;
+        
+        .instructions {
             text-align: center;
-            font-weight: bold;
-            display: none;
-            margin-top: 15px;
+            font-size: 15px;
+            margin-bottom: 30px;
+            color: #7f8c8d;
         }
-        .chart-container {
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #5dade2);
+            border-radius: 5px;
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* Quiz Area */
+        #quiz-area {
+            text-align: center;
+        }
+        
+        .question-counter {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        #question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            min-height: 80px; /* Prevent layout shift */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Slider Styles */
+        .slider-wrapper {
+            margin-bottom: 20px;
+        }
+
+        #slider-value-display {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-color);
+            height: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .slider-container {
             position: relative;
             width: 100%;
-            max-width: 500px;
-            margin: 20px auto;
         }
-        .chart-container img {
+
+        .slider {
+            -webkit-appearance: none;
+            appearance: none;
             width: 100%;
-            height: auto;
+            height: 10px;
+            background: var(--slider-track);
+            outline: none;
             border-radius: 5px;
+            cursor: pointer;
         }
-        #result-dot {
-            position: absolute;
-            width: 15px;
-            height: 15px;
-            background-color: red;
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
             border-radius: 50%;
-            transform: translate(-50%, -50%);
-            border: 2px solid white;
-            box-shadow: 0 0 5px rgba(0,0,0,0.5);
-            display: none;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
         }
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+         .slider::-moz-range-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+             background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+        
+        #back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--light-gray);
+            font-weight: 600;
+            font-size: 16px;
+        }
+        #back-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Results Area */
+        #results { display: none; text-align: center; }
+        #results h2 { margin-top: 0; color: var(--secondary-color); }
+        .result-score { font-size: 18px; font-weight: 600; margin: 10px 0; background-color: #f8f9fa; padding: 10px; border-radius: 8px; }
+        .result-interpretation strong { color: var(--primary-color); }
+        .chart-container { position: relative; width: 100%; max-width: 400px; margin: 20px auto; }
+        .chart-container img { width: 100%; height: auto; border-radius: 5px; }
+        #result-dot { position: absolute; width: 16px; height: 16px; background-color: var(--error-color); border-radius: 50%; transform: translate(-50%, -50%); border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.3); display: none; transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Yakın İlişkilerde Yaşantılar Envanteri - Revize Edilmiş (YİYE-R)</h1>
+        <div id="start-screen">
+            <h1>Etkileşimli Bağlanma Stili Testi</h1>
+            <p class="instructions">Yakın ilişkilerinizde genel olarak nasıl hissettiğinizi anlamak için 36 kısa soruyu yanıtlayın. Dürüst cevaplarınız en doğru sonucu verecektir.</p>
+            <button id="start-btn" class="action-btn" style="width: 100%;">Teste Başla</button>
+        </div>
         
-        <div class="instructions">
-            <p><strong>Talimatlar:</strong> Lütfen aşağıdaki ifadelerin her birini, genel olarak yakın ilişkilerinizde nasıl hissettiğinizi en iyi tanımladığını düşündüğünüz ölçüde derecelendirin. (Eğer şu anda bir ilişkiniz yoksa, geçmişteki önemli ilişkilerinizi veya genel olarak romantik ilişkilerde nasıl olduğunuzu düşünerek yanıtlayın.)</p>
-            <p>Aşağıdaki 7'li ölçeği kullanın:</p>
-        </div>
-
-        <div class="options-scale">
-            <span>1<br>Kesinlikle<br>Katılmıyorum</span>
-            <span>2<br>Katılmıyorum</span>
-            <span>3<br>Biraz<br>Katılmıyorum</span>
-            <span>4<br>Kararsızım</span>
-            <span>5<br>Biraz<br>Katılıyorum</span>
-            <span>6<br>Katılıyorum</span>
-            <span>7<br>Kesinlikle<br>Katılıyorum</span>
-        </div>
-
-        <form id="ecrr-form">
-            <!-- Sorular buraya eklenecek -->
-        </form>
-
-        <button id="calculate-btn" class="calculate-btn">Sonuçları Hesapla</button>
-        <p id="error-message" class="error-message">Lütfen tüm soruları yanıtlayın.</p>
-
-        <div id="results">
-            <h2>Sonuçlarınız:</h2>
-            <p class="result-score" id="anxiety-score"></p>
-            <p class="result-score" id="avoidance-score"></p>
-            
-            <div class="chart-container">
-                <img src="https://i.ibb.co/6rW8b27/attachment-chart.png" alt="Bağlanma Stilleri Modeli">
-                <div id="result-dot"></div>
+        <div id="test-screen" style="display: none;">
+            <div class="progress-bar-container">
+                <div id="progress-bar"></div>
             </div>
-            
-            <hr>
-            <p class="result-interpretation" id="interpretation"></p>
+            <div id="quiz-area">
+                <p class="question-counter" id="question-counter"></p>
+                <p id="question-text"></p>
+                <div class="slider-wrapper">
+                    <div id="slider-value-display"></div>
+                    <div class="slider-container">
+                         <input type="range" min="1" max="7" value="4" class="slider" id="response-slider">
+                         <div class="slider-labels">
+                             <span>Kesinlikle Katılmıyorum</span>
+                             <span>Kesinlikle Katılıyorum</span>
+                         </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="back-btn" style="display: none;">&larr; Geri</button>
+                    <button id="next-btn" class="action-btn">İleri</button>
+                </div>
+            </div>
+            <div id="results">
+                <h2>Sonuçlarınız</h2>
+                <p class="result-score" id="anxiety-score"></p>
+                <p class="result-score" id="avoidance-score"></p>
+                <div class="chart-container">
+                    <img src="https://labs.psychology.illinois.edu/~rcfraley/measures/2d.jpg" alt="Bağlanma Stilleri Modeli">
+                    <div id="result-dot"></div>
+                </div>
+                <p class="result-interpretation" id="interpretation"></p>
+            </div>
         </div>
     </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const form = document.getElementById("ecrr-form");
-            const calculateBtn = document.getElementById("calculate-btn");
-            const resultsDiv = document.getElementById("results");
-            const anxietyScoreEl = document.getElementById("anxiety-score");
-            const avoidanceScoreEl = document.getElementById("avoidance-score");
-            const interpretationEl = document.getElementById("interpretation");
-            const errorMessageEl = document.getElementById("error-message");
-            const resultDot = document.getElementById("result-dot");
+            // DOM Elements
+            const startScreen = document.getElementById('start-screen'), testScreen = document.getElementById('test-screen');
+            const startBtn = document.getElementById('start-btn');
+            const quizArea = document.getElementById('quiz-area');
+            const questionCounterEl = document.getElementById('question-counter'), questionTextEl = document.getElementById('question-text');
+            const progressBar = document.getElementById('progress-bar');
+            const slider = document.getElementById('response-slider'), sliderValueDisplay = document.getElementById('slider-value-display');
+            const backBtn = document.getElementById('back-btn'), nextBtn = document.getElementById('next-btn');
+            const resultsDiv = document.getElementById('results'), anxietyScoreEl = document.getElementById("anxiety-score"), avoidanceScoreEl = document.getElementById("avoidance-score"), interpretationEl = document.getElementById("interpretation"), resultDot = document.getElementById("result-dot");
 
             const questions = [
                 // Kaygı (Anxiety) Items (1-18)
-                "Partnerimin sevgisini kaybedeceğimden korkarım.",
-                "Partnerimin benimle kalmak istemeyeceğinden sık sık endişelenirim.",
-                "Partnerimin beni gerçekten sevmediğinden sık sık endişelenirim.",
-                "Romantik partnerlerimin beni, benim onları önemsediğim kadar önemsemeyeceğinden endişelenirim.",
-                "Partnerimin bana olan hislerinin, benim ona olan hislerim kadar güçlü olmasını sık sık dilerim.",
-                "İlişkilerim hakkında çok fazla endişelenirim.",
-                "Partnerim gözden kaybolduğunda, başka biriyle ilgilenebileceğinden endişelenirim.",
-                "Romantik partnerlerime duygularımı gösterdiğimde, onların da bana karşı aynı hisleri beslemeyeceğinden korkarım.",
-                "Partnerimin beni terk edeceği konusunda nadiren endişelenirim.", // * (9)
-                "Romantik partnerim kendimden şüphe duymama neden olur.",
-                "Terk edilme konusunda sık sık endişelenmem.", // * (11)
-                "Partner(ler)imin, benim istediğim kadar yakın olmak istemediklerini fark ederim.",
-                "Bazen romantik partnerlerim görünürde bir neden yokken bana karşı hislerini değiştirirler.",
-                "Çok yakın olma arzum bazen insanları korkutup kaçırır.",
-                "Bir romantik partner beni gerçekten tanıdığında, gerçekte kim olduğumu beğenmeyeceğinden korkarım.",
-                "Partnerimden ihtiyaç duyduğum ilgiyi ve desteği alamamak beni çıldırtır.",
-                "Diğer insanlara yetişemeyeceğimden endişelenirim.",
-                "Partnerim beni sadece sinirlendiğimde fark ediyor gibi görünür.",
-                
+                "Partnerimin sevgisini kaybedeceğimden korkarım.", "Partnerimin benimle kalmak istemeyeceğinden sık sık endişelenirim.", "Partnerimin beni gerçekten sevmediğinden sık sık endişelenirim.", "Romantik partnerlerimin beni, benim onları önemsediğim kadar önemsemeyeceğinden endişelenirim.", "Partnerimin bana olan hislerinin, benim ona olan hislerim kadar güçlü olmasını sık sık dilerim.", "İlişkilerim hakkında çok fazla endişelenirim.", "Partnerim gözden kaybolduğunda, başka biriyle ilgilenebileceğinden endişelenirim.", "Romantik partnerlerime duygularımı gösterdiğimde, onların da bana karşı aynı hisleri beslemeyeceğinden korkarım.", "Partnerimin beni terk edeceği konusunda nadiren endişelenirim.", "Romantik partnerim kendimden şüphe duymama neden olur.", "Terk edilme konusunda sık sık endişelenmem.", "Partner(ler)imin, benim istediğim kadar yakın olmak istemediklerini fark ederim.", "Bazen romantik partnerlerim görünürde bir neden yokken bana karşı hislerini değiştirirler.", "Çok yakın olma arzum bazen insanları korkutup kaçırır.", "Bir romantik partner beni gerçekten tanıdığında, gerçekte kim olduğumu beğenmeyeceğinden korkarım.", "Partnerimden ihtiyaç duyduğum ilgiyi ve desteği alamamak beni çıldırtır.", "Diğer insanlara yetişemeyeceğimden endişelenirim.", "Partnerim beni sadece sinirlendiğimde fark ediyor gibi görünür.",
                 // Kaçınma (Avoidance) Items (19-36)
-                "Derinlerde nasıl hissettiğimi bir partnere göstermemeyi tercih ederim.",
-                "Özel düşüncelerimi ve duygularımı partnerimle paylaşırken kendimi rahat hissederim.", // * (20)
-                "Kendimi romantik partnerlere bağımlı kılmakta zorlanırım.",
-                "Romantik partnerlere yakın olmaktan çok rahatım.", // * (22)
-                "Romantik partnerlere içimi dökmekten rahatsız olurum.",
-                "Romantik partnerlere çok yakın olmamayı tercih ederim.",
-                "Bir romantik partner çok yakın olmak istediğinde rahatsız olurum.",
-                "Partnerime yakınlaşmayı nispeten kolay bulurum.", // * (26)
-                "Partnerime yakınlaşmak benim için zor değil.", // * (27)
-                "Genellikle sorunlarımı ve endişelerimi partnerimle tartışırım.", // * (28)
-                "İhtiyaç anında romantik partnerime yönelmek yardımcı olur.", // * (29)
-                "Partnerime hemen hemen her şeyi anlatırım.", // * (30)
-                "Partnerimle her şeyi konuşurum.", // * (31)
-                "Partnerler bana çok yaklaştığında gerilirim.",
-                "Romantik partnerlere güvenmekte kendimi rahat hissederim.", // * (33)
-                "Romantik partnerlere güvenmeyi kolay bulurum.", // * (34)
-                "Partnerime karşı şefkatli olmak benim için kolaydır.", // * (35)
-                "Partnerim beni ve ihtiyaçlarımı gerçekten anlıyor." // * (36)
+                "Derinlerde nasıl hissettiğimi bir partnere göstermemeyi tercih ederim.", "Özel düşüncelerimi ve duygularımı partnerimle paylaşırken kendimi rahat hissederim.", "Kendimi romantik partnerlere bağımlı kılmakta zorlanırım.", "Romantik partnerlere yakın olmaktan çok rahatım.", "Romantik partnerlere içimi dökmekten rahatsız olurum.", "Romantik partnerlere çok yakın olmamayı tercih ederim.", "Bir romantik partner çok yakın olmak istediğinde rahatsız olurum.", "Partnerime yakınlaşmayı nispeten kolay bulurum.", "Partnerime yakınlaşmak benim için zor değil.", "Genellikle sorunlarımı ve endişelerimi partnerimle tartışırım.", "İhtiyaç anında romantik partnerime yönelmek yardımcı olur.", "Partnerime hemen hemen her şeyi anlatırım.", "Partnerimle her şeyi konuşurum.", "Partnerler bana çok yaklaştığında gerilirim.", "Romantik partnerlere güvenmekte kendimi rahat hissederim.", "Romantik partnerlere güvenmeyi kolay bulurum.", "Partnerime karşı şefkatli olmak benim için kolaydır.", "Partnerim beni ve ihtiyaçlarımı gerçekten anlıyor."
             ];
 
-            // 1-based index
             const anxietyReverse = [9, 11];
             const avoidanceReverse = [20, 22, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36];
+            const optionLabels = ["Kesinlikle Katılmıyorum", "Katılmıyorum", "Biraz Katılmıyorum", "Kararsızım", "Biraz Katılıyorum", "Katılıyorum", "Kesinlikle Katılıyorum"];
 
-            // Soruları oluştur
-            let questionHTML = "";
-            for (let i = 0; i < questions.length; i++) {
-                questionHTML += `<div class="question-item">`;
-                questionHTML += `<p class="question-text">${i + 1}. ${questions[i]}</p>`;
-                questionHTML += `<div class="options-container">`;
-                for (let j = 1; j <= 7; j++) {
-                    questionHTML += `<label>
-                                         <input type="radio" name="q${i + 1}" value="${j}" required>
-                                         ${j}
-                                     </label>`;
+            let currentQuestionIndex = 0;
+            let answers = new Array(questions.length).fill(null);
+
+            startBtn.addEventListener('click', () => {
+                startScreen.style.display = 'none';
+                testScreen.style.display = 'block';
+                renderQuestion();
+            });
+
+            slider.addEventListener('input', () => {
+                updateSliderDisplay(slider.value);
+            });
+            
+            backBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    renderQuestion();
                 }
-                questionHTML += `</div></div>`;
+            });
+
+            nextBtn.addEventListener('click', () => {
+                answers[currentQuestionIndex] = parseInt(slider.value);
+                
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    calculateResults();
+                }
+            });
+
+            function renderQuestion() {
+                questionTextEl.style.opacity = 0;
+                
+                setTimeout(() => {
+                    questionTextEl.textContent = questions[currentQuestionIndex];
+                    questionCounterEl.textContent = `Soru ${currentQuestionIndex + 1} / ${questions.length}`;
+                    
+                    const previousAnswer = answers[currentQuestionIndex];
+                    slider.value = previousAnswer !== null ? previousAnswer : 4;
+                    updateSliderDisplay(slider.value);
+                    
+                    progressBar.style.width = `${((currentQuestionIndex) / questions.length) * 100}%`;
+                    backBtn.style.display = currentQuestionIndex > 0 ? 'inline-block' : 'none';
+                    nextBtn.textContent = currentQuestionIndex === questions.length - 1 ? "Sonuçları Gör" : "İleri";
+                    
+                    questionTextEl.style.opacity = 1;
+                }, 200);
             }
-            form.innerHTML = questionHTML;
 
-            // Hesaplama butonu
-            calculateBtn.addEventListener("click", function(e) {
-                e.preventDefault();
-                
-                if (!form.checkValidity()) {
-                    errorMessageEl.style.display = "block";
-                    resultsDiv.style.display = "none";
-                    return;
-                }
-                
-                errorMessageEl.style.display = "none";
+            function updateSliderDisplay(value) {
+                sliderValueDisplay.textContent = optionLabels[value - 1];
+            }
+            
+            function calculateResults() {
+                let anxietyTotal = 0, avoidanceTotal = 0;
 
-                let anxietyTotal = 0;
-                let avoidanceTotal = 0;
-
-                // Kaygı puanlarını hesapla (1-18)
-                for (let i = 1; i <= 18; i++) {
-                    let val = parseInt(form.querySelector(`input[name="q${i}"]:checked`).value);
-                    if (anxietyReverse.includes(i)) {
-                        anxietyTotal += (8 - val);
-                    } else {
-                        anxietyTotal += val;
-                    }
+                for (let i = 0; i < 18; i++) {
+                    let val = answers[i];
+                    anxietyTotal += anxietyReverse.includes(i + 1) ? (8 - val) : val;
                 }
 
-                // Kaçınma puanlarını hesapla (19-36)
-                for (let i = 19; i <= 36; i++) {
-                    let val = parseInt(form.querySelector(`input[name="q${i}"]:checked`).value);
-                    if (avoidanceReverse.includes(i)) {
-                        avoidanceTotal += (8 - val);
-                    } else {
-                        avoidanceTotal += val;
-                    }
+                for (let i = 18; i < 36; i++) {
+                    let val = answers[i];
+                    avoidanceTotal += avoidanceReverse.includes(i + 1) ? (8 - val) : val;
                 }
 
-                const anxietyAvg = (anxietyTotal / 18);
-                const avoidanceAvg = (avoidanceTotal / 18);
-
-                // Ortalama norm değerlerini kesme noktası olarak kullanalım (ölçeğin ortası 4)
-                const anxietyCutoff = 4;
-                const avoidanceCutoff = 4;
-
+                const anxietyAvg = (anxietyTotal / 18), avoidanceAvg = (avoidanceTotal / 18);
+                const anxietyCutoff = 4, avoidanceCutoff = 4;
                 let interpretationText = "";
                 
                 if (anxietyAvg < anxietyCutoff && avoidanceAvg < avoidanceCutoff) {
@@ -315,32 +354,30 @@
                     interpretationText = "<strong>Saplantılı (Kaygılı) Bağlanma:</strong> Yüksek düzeyde kaygı ancak düşük düzeyde kaçınmaya sahipsiniz. İlişkilerinizde çok fazla onay arayabilir ve terk edilmekten endişe duyabilirsiniz, ancak yakınlıktan da kaçınmazsınız. Grafikteki konumunuz bu durumu yansıtmaktadır.";
                 } else if (anxietyAvg < anxietyCutoff && avoidanceAvg >= avoidanceCutoff) {
                     interpretationText = "<strong>Kayıtsız-Kaçınmacı Bağlanma:</strong> Düşük düzeyde kaygı ancak yüksek düzeyde kaçınmaya sahipsiniz. Bağımsızlığınıza çok değer verirsiniz ve duygusal yakınlıktan rahatsız olabilirsiniz, ancak terk edilme endişesi pek yaşamazsınız. Grafikteki konumunuz bu durumu yansıtmaktadır.";
-                } else { // (anxietyAvg >= anxietyCutoff && avoidanceAvg >= avoidanceCutoff)
+                } else {
                     interpretationText = "<strong>Korkulu-Kaçınmacı Bağlanma:</strong> Hem kaygı hem de kaçınma düzeyiniz yüksek. Yakınlık istersiniz ancak başkalarına güvenmekten ve incinmekten korkarsınız, bu da çelişkili duygulara yol açar. Grafikteki konumunuz bu durumu yansıtmaktadır.";
                 }
 
-                // Sonuçları göster
+                quizArea.style.display = 'none';
+                progressBar.style.width = '100%';
+                
                 anxietyScoreEl.textContent = `Kaygı Puanı: ${anxietyAvg.toFixed(2)}`;
                 avoidanceScoreEl.textContent = `Kaçınma Puanı: ${avoidanceAvg.toFixed(2)}`;
                 interpretationEl.innerHTML = interpretationText;
+                resultsDiv.style.display = "block";
                 
-                // Grafikteki noktayı konumlandır
-                // Skor aralığı (1-7) -> Yüzde aralığı (0-100)
                 const anxietyPercent = (anxietyAvg - 1) / 6 * 100;
                 const avoidancePercent = (avoidanceAvg - 1) / 6 * 100;
-
-                // Y ekseninde düşük puanlar üstte olduğu için yüzdeyi ters çeviriyoruz
-                resultDot.style.left = `${anxietyPercent}%`;
-                resultDot.style.top = `${avoidancePercent}%`; 
-
+                
                 resultDot.style.display = "block";
-                resultsDiv.style.display = "block";
-
-                // Sonuçlara kaydır
-                resultsDiv.scrollIntoView({ behavior: 'smooth' });
-            });
+                setTimeout(() => {
+                    resultDot.style.left = `${anxietyPercent}%`;
+                    resultDot.style.top = `${avoidancePercent}%`;
+                }, 100);
+            }
         });
     </script>
 
 </body>
 </html>
+
